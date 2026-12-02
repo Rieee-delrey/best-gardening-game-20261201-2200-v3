@@ -35,7 +35,7 @@ export function seasonLedger(state) {
     next: `${next.name}: ${nextFav.name} ${next.mult}x (${nextFav.price * next.mult}c)`,
     advice: season.fav === next.fav
       ? `Plant ${fav.name} all week.`
-      : `Plant ${fav.name}, save a bed for ${nextFav.name}.`,
+      : `Plant ${fav.name}, save a bed.`,
     dayLabel: `${season.name} — Day ${dayInSeason(state.day)} of ${DAYS_PER_SEASON}`,
     yearLabel: `Year day ${state.day} / ${TOTAL_DAYS}`,
   };

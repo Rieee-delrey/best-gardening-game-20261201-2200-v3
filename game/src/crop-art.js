@@ -57,16 +57,22 @@ export function drawCrop(ctx, cropId, stage, x, y, s) {
       }
       if (stage === 3) fruit(ctx, x, y - 34 * g, 7 * g, '#ffe9a8');
     } else {
-      ctx.fillStyle = '#8a5a2b';
-      ctx.beginPath(); ctx.arc(x, y - h * g, 13 * g, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = c.fruit;
-      for (let i = 0; i < 10; i++) {
-        const a = (i / 10) * Math.PI * 2;
-        ctx.beginPath();
-        ctx.ellipse(x + Math.cos(a) * 17 * g, y - h * g + Math.sin(a) * 17 * g, 7 * g, 3.5 * g, a, 0, Math.PI * 2);
-        ctx.fill();
+      // Stage 1 is stem and leaves only; the face opens from stage 2.
+      if (stage >= 2) {
+        ctx.fillStyle = '#8a5a2b';
+        ctx.beginPath(); ctx.arc(x, y - h * g, 13 * g, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = c.fruit;
+        for (let i = 0; i < 10; i++) {
+          const a = (i / 10) * Math.PI * 2;
+          ctx.beginPath();
+          ctx.ellipse(x + Math.cos(a) * 17 * g, y - h * g + Math.sin(a) * 17 * g, 7 * g, 3.5 * g, a, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        if (stage === 3) { ctx.fillStyle = '#fff3c4'; ctx.beginPath(); ctx.arc(x, y - h * g, 5 * g, 0, Math.PI * 2); ctx.fill(); }
+      } else {
+        ctx.fillStyle = '#7ed957';
+        ctx.beginPath(); ctx.arc(x, y - h * g, 6 * g, 0, Math.PI * 2); ctx.fill();
       }
-      if (stage === 3) { ctx.fillStyle = '#fff3c4'; ctx.beginPath(); ctx.arc(x, y - h * g, 5 * g, 0, Math.PI * 2); ctx.fill(); }
     }
     return;
   }

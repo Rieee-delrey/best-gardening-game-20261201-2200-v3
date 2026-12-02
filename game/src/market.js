@@ -26,7 +26,7 @@ export function basketValue(state) {
 export function basketLine(state) {
   const parts = Object.entries(state.basket).filter(([, n]) => n > 0)
     .map(([id, n]) => `${CROPS[id].name.split(' ')[1] || CROPS[id].name} ${n}`);
-  return parts.length ? parts.join(' · ') : 'Basket empty — harvest something ripe.';
+  return parts.length ? parts.join(' · ') : 'Empty — harvest a ripe crop.';
 }
 
 export function sellAll(state) {

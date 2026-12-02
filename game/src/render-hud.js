@@ -190,11 +190,11 @@ function drawBottomBar(ctx, state) {
     ctx.strokeStyle = line.color; ctx.lineWidth = 2; ctx.stroke();
     const w = o.paid ? 1 : o.got / o.need;
     ctx.fillStyle = line.color;
-    ctx.fillRect(r.x + 8, r.y + r.h - 8, (r.w - 16) * w, 4);
+    ctx.fillRect(r.x + 8, r.y + r.h - 4, (r.w - 16) * w, 3);
     ctx.fillStyle = INK; ctx.font = 'bold 12px system-ui, sans-serif';
-    ctx.fillText(`${line.villager}: ${line.crop} ${line.status}`, r.x + 10, r.y + 16);
+    ctx.fillText(`${line.villager}: ${line.crop} ${line.status}`, r.x + 10, r.y + 15);
     ctx.fillStyle = '#5a6b52'; ctx.font = '11px system-ui, sans-serif';
-    ctx.fillText(`pays ${line.reward}c`, r.x + 10, r.y + 29);
+    ctx.fillText(`pays ${line.reward}c`, r.x + 10, r.y + 28);
   });
   const e = endDayRect();
   ctx.fillStyle = DARK;

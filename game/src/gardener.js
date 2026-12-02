@@ -38,7 +38,7 @@ export function drawGardener(ctx, x, y, s, watering) {
   ctx.beginPath(); ctx.arc(x + 5 * g, y - 66 * g, 1.6 * g, 0, Math.PI * 2); ctx.fill();
   ctx.strokeStyle = '#2f3a2d'; ctx.lineWidth = 1.6 * g;
   ctx.beginPath(); ctx.arc(x, y - 60 * g, 4 * g, 0.2, Math.PI - 0.2); ctx.stroke();
-  drawWateringCan(ctx, x + 40 * g, y - 26 * g, 26 * g, watering);
+  drawWateringCan(ctx, x + 40 * g, y - 26 * g, 34 * g, watering);
 }
 
 // The watering can itself: tilted, spout down, droplets when watering.
@@ -59,10 +59,10 @@ export function drawWateringCan(ctx, x, y, s, watering) {
   ctx.restore();
   if (watering) {
     ctx.fillStyle = '#9fd4ff';
-    for (let i = 0; i < 5; i++) {
-      const dy = (i * 9 + 4) * g;
-      const dx = (30 + i * 3) * g;
-      ctx.beginPath(); ctx.ellipse(x + dx, y + dy, 2.4 * g, 3.6 * g, 0, 0, Math.PI * 2); ctx.fill();
+    for (let i = 0; i < 7; i++) {
+      const dy = (i * 10 + 6) * g;
+      const dx = (32 + i * 4) * g;
+      ctx.beginPath(); ctx.ellipse(x + dx, y + dy, 3 * g, 4.4 * g, 0, 0, Math.PI * 2); ctx.fill();
     }
   }
 }
