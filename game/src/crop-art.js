@@ -46,7 +46,7 @@ export function drawCrop(ctx, cropId, stage, x, y, s) {
     return;
   }
   if (cropId === 'corn' || cropId === 'sunflower') {
-    const h = stage === 1 ? 34 : stage === 2 ? 46 : 52;
+    const h = stage === 1 ? 42 : stage === 2 ? 54 : 60;
     stem(ctx, x, y + 20 * g, y - h * g, 4 * g, c.leaf);
     leaves(ctx, x, y - 8 * g, 16 * g, c.leaf, 4);
     if (cropId === 'corn') {
@@ -75,6 +75,12 @@ export function drawCrop(ctx, cropId, stage, x, y, s) {
     ctx.beginPath(); ctx.moveTo(x, y + 20 * g); ctx.quadraticCurveTo(x - 24 * g, y + 4 * g, x - 30 * g, y - 10 * g); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(x, y + 20 * g); ctx.quadraticCurveTo(x + 24 * g, y + 4 * g, x + 30 * g, y - 10 * g); ctx.stroke();
     leaves(ctx, x, y + 6 * g, 14 * g, c.leaf, 4);
+    leaves(ctx, x - 26 * g, y - 8 * g, 9 * g, c.leaf, 3);
+    leaves(ctx, x + 26 * g, y - 8 * g, 9 * g, c.leaf, 3);
+    if (stage === 1) {
+      ctx.fillStyle = '#7ed957';
+      ctx.beginPath(); ctx.arc(x, y - 4 * g, 6 * g, 0, Math.PI * 2); ctx.fill();
+    }
     if (stage === 2) { ctx.fillStyle = '#ffd23e'; ctx.beginPath(); ctx.arc(x, y - 14 * g, 6 * g, 0, Math.PI * 2); ctx.fill(); }
     if (stage === 3) {
       ctx.fillStyle = c.fruit;

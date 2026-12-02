@@ -9,9 +9,9 @@ import { drawCrop, drawRipeGlow } from './crop-art.js';
 
 export const GARDEN_X = 262;
 export const PLOT_W = 140;
-export const PLOT_H = 140;
+export const PLOT_H = 130;
 export const PLOT_GAP = 12;
-export const BED_GAP = 16;
+export const BED_GAP = 14;
 export const BED_Y0 = 88;
 const BED_NAMES = ['Bed A', 'Bed B', 'Bed C'];
 
@@ -80,7 +80,7 @@ export function drawBeds(ctx, state) {
   const season = seasonOf(state.day);
   // Grass.
   ctx.fillStyle = season.sky;
-  ctx.fillRect(GARDEN_X, 84, CANVAS_W - GARDEN_X, 528);
+  ctx.fillRect(GARDEN_X, 84, CANVAS_W - GARDEN_X, 500);
   ctx.fillStyle = 'rgba(255,255,255,0.08)';
   for (let i = 0; i < 40; i++) {
     const x = GARDEN_X + ((i * 173) % 1000);
@@ -115,13 +115,16 @@ export function drawBeds(ctx, state) {
       else if (plot.scarecrow) drawScarecrow(ctx, r.x + r.w / 2, r.y + r.h / 2);
       else if (plot.beehive) drawBeehive(ctx, r.x + r.w / 2, r.y + r.h / 2);
       else if (plot.crop) {
-        const cx = r.x + r.w / 2, cy = r.y + r.h / 2 + 8;
-        if (isRipe(plot)) drawRipeGlow(ctx, cx, cy, 100);
-        drawCrop(ctx, plot.crop, growthStage(plot), cx, cy, 100);
+        const cx = r.x + r.w / 2, cy = r.y + r.h / 2 + 10;
+        if (isRipe(plot)) drawRipeGlow(ctx, cx, cy, 120);
+        drawCrop(ctx, plot.crop, growthStage(plot), cx, cy, 120);
         if (isRipe(plot)) {
+          // Short gold RIPE pill: the long label spilled across plots.
           ctx.fillStyle = '#ffd64a';
-          ctx.font = 'bold 13px system-ui, sans-serif';
-          ctx.fillText('RIPE — click to harvest', cx, r.y + 16);
+          ctx.beginPath(); ctx.roundRect(cx - 28, r.y + 6, 56, 16, 8); ctx.fill();
+          ctx.fillStyle = '#2f3a2d';
+          ctx.font = 'bold 10px system-ui, sans-serif';
+          ctx.fillText('★ RIPE', cx, r.y + 17);
         }
       } else {
         ctx.fillStyle = 'rgba(247,243,232,0.5)'; ctx.font = '12px system-ui, sans-serif';
@@ -141,6 +144,6 @@ export function drawBeds(ctx, state) {
   // Winter tint over the whole garden.
   if (season.tint) {
     ctx.fillStyle = season.tint;
-    ctx.fillRect(GARDEN_X, 84, CANVAS_W - GARDEN_X, 528);
+    ctx.fillRect(GARDEN_X, 84, CANVAS_W - GARDEN_X, 500);
   }
 }

@@ -31,11 +31,11 @@ export function seasonLedger(state) {
   const fav = CROPS[season.fav];
   const nextFav = CROPS[next.fav];
   return {
-    now: `${season.name} pays ${season.mult}x for ${fav.name} (${fav.price * season.mult}c)`,
-    next: `${next.name} will pay ${next.mult}x for ${nextFav.name} (${nextFav.price * next.mult}c)`,
+    now: `${season.name}: ${fav.name} ${season.mult}x (${fav.price * season.mult}c)`,
+    next: `${next.name}: ${nextFav.name} ${next.mult}x (${nextFav.price * next.mult}c)`,
     advice: season.fav === next.fav
       ? `Plant ${fav.name} all week.`
-      : `Plant ${fav.name} now, save a bed for ${nextFav.name}.`,
+      : `Plant ${fav.name}, save a bed for ${nextFav.name}.`,
     dayLabel: `${season.name} — Day ${dayInSeason(state.day)} of ${DAYS_PER_SEASON}`,
     yearLabel: `Year day ${state.day} / ${TOTAL_DAYS}`,
   };

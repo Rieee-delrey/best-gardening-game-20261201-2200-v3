@@ -32,13 +32,14 @@ function stageOrders(state) {
   for (const order of state.orders) priceOrder(state, order);
 }
 
-// Cover: Summer day 7, the gardener watering with his big can, beds
-// full at every stage — sprouts, growing plants, flowering and ripe
-// side by side — a sprinkler and a scarecrow working, a beehive with
-// bees, two orders half filled, 236 coins in hand.
+// Cover: Summer day 7 of the season (year day 14), the gardener
+// watering with his big can, beds full at every stage — sprouts,
+// growing plants, flowering and ripe side by side — a sprinkler and a
+// scarecrow working, a beehive with bees, two orders half filled,
+// 236 coins in hand.
 function stageCover() {
   const s = newGame(7);
-  s.day = 7; s.coins = 236; s.honey = 6;
+  s.day = 14; s.coins = 236; s.honey = 6;
   s.weatherToday = 'sunny'; s.forecast = ['rain', 'cloudy', 'sunny'];
   s.tool = 'water'; s.seed = 'tomato';
   const plan = [
@@ -60,12 +61,12 @@ function stageCover() {
   return s;
 }
 
-// Harvest: Autumn day 14, the harvest festival. Baskets overflowing,
-// pumpkins ripe everywhere, the market paying triple for pumpkin, and
-// the orders nearly done.
+// Harvest: Autumn day 4 of the season (year day 18), the harvest
+// festival. Baskets overflowing, pumpkins ripe everywhere, the market
+// paying triple for pumpkin, and the orders nearly done.
 function stageHarvest() {
   const s = newGame(14);
-  s.day = 14; s.coins = 512; s.honey = 14;
+  s.day = 18; s.coins = 512; s.honey = 14;
   s.weatherToday = 'cloudy'; s.forecast = ['sunny', 'sunny', 'rain'];
   s.tool = 'hand'; s.seed = 'pumpkin';
   const plan = [

@@ -150,20 +150,20 @@ function drawSidePanel(ctx, state) {
 
 function drawPath(ctx, state, t) {
   ctx.fillStyle = '#d9c49a';
-  ctx.fillRect(262, 618, CANVAS_W - 262, 94);
+  ctx.fillRect(262, 584, CANVAS_W - 262, 128);
   ctx.fillStyle = 'rgba(0,0,0,0.06)';
   for (let i = 0; i < 12; i++) {
-    ctx.beginPath(); ctx.ellipse(300 + i * 82, 664 + (i % 2) * 22, 26, 7, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(300 + i * 82, 630 + (i % 2) * 46, 26, 7, 0, 0, Math.PI * 2); ctx.fill();
   }
-  drawNpc(ctx, 420, 700, 55, '#c98a4b', 'Bram', 'seeds');
+  drawNpc(ctx, 420, 700, 70, '#c98a4b', 'Bram', 'seeds');
   const g = gardenerPos();
-  drawGardener(ctx, g.x, g.y, 100, state.tool === 'water');
-  drawNpc(ctx, 980, 700, 55, '#8e5fc0', 'Lila', 'orders');
+  drawGardener(ctx, g.x, g.y, 135, state.tool === 'water');
+  drawNpc(ctx, 980, 700, 70, '#8e5fc0', 'Lila', 'orders');
   // Bees and butterflies drift over the garden.
   ctx.fillStyle = '#3d2b00';
   for (const b of state.bees) {
     const x = 300 + ((b.x * 900 + Math.sin(t / 900 + b.p) * 30) % 900);
-    const y = 120 + ((b.y * 420 + Math.cos(t / 700 + b.p) * 20) % 420);
+    const y = 120 + ((b.y * 400 + Math.cos(t / 700 + b.p) * 20) % 400);
     ctx.beginPath(); ctx.arc(x, y, 3, 0, Math.PI * 2); ctx.fill();
     ctx.fillStyle = '#ffd64a';
     ctx.beginPath(); ctx.arc(x, y, 2, 0, Math.PI * 2); ctx.fill();
@@ -172,7 +172,7 @@ function drawPath(ctx, state, t) {
   ctx.fillStyle = '#e2725b';
   for (const b of state.butterflies) {
     const x = 320 + ((b.x * 850 + Math.sin(t / 1100 + b.p) * 40) % 850);
-    const y = 140 + ((b.y * 380 + Math.cos(t / 900 + b.p) * 26) % 380);
+    const y = 140 + ((b.y * 360 + Math.cos(t / 900 + b.p) * 26) % 360);
     ctx.beginPath(); ctx.ellipse(x, y, 5, 3, 0.5, 0, Math.PI * 2); ctx.fill();
   }
 }
